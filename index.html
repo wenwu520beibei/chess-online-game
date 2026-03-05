@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play Chess Online - Free Chess Game</title>
+    <meta name="description" content="Play chess online for free. Challenge the computer or play with friends.">
+    <meta name="keywords" content="chess, play chess, online chess, free chess, chess game">
+    <style>
+        body { font-family: Arial; background: #1a1a1a; color: white; text-align: center; }
+        .board { display: grid; grid-template-columns: repeat(8, 60px); width: 480px; margin: 20px auto; border: 3px solid #666; }
+        .square { width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; font-size: 40px; cursor: pointer; }
+        .white { background: #f0d9b5; color: black; }
+        .black { background: #b58863; color: black; }
+        .selected { background: #7fc97f !important; }
+        .seo-content { background: #333; padding: 20px; margin: 20px; border-radius: 10px; text-align: left; }
+    </style>
+</head>
+<body>
+    <h1>♟️ Play Chess Online</h1>
+    <p>Click a piece, then click a square to move</p>
+    <div class="board" id="board"></div>
+    <div class="seo-content">
+        <h2>How to Play Chess</h2>
+        <p>Chess is a two-player strategy game played on a checkered board.</p>
+        <h3>Piece Values</h3>
+        <ul>
+            <li>Pawn = 1</li>
+            <li>Knight = 3</li>
+            <li>Bishop = 3</li>
+            <li>Rook = 5</li>
+            <li>Queen = 9</li>
+            <li>King = Priceless</li>
+        </ul>
+    </div>
+    <script>
+        const pieces = {r:'♜', n:'♞', b:'♝', q:'♛', k:'♚', p:'♟', R:'♖', N:'♘', B:'♗', Q:'♕', K:'♔', P:'♙'};
+        const initial = [
+            ['r','n','b','q','k','b','n','r'],
+            ['p','p','p','p','p','p','p','p'],
+            ['','','','','','','',''],
+            ['','','','','','','',''],
+            ['','','','','','','',''],
+            ['','','','','','','',''],
+            ['P','P','P','P','P','P','P','P'],
+            ['R','N','B','Q','K','B','N','R']
+        ];
+        let board = document.getElementById('board');
+        initial.forEach((row, i) => row.forEach((p, j) => {
+            let sq = document.createElement('div');
+            sq.className = 'square ' + ((i+j)%2 ? 'black' : 'white');
+            sq.textContent = pieces[p] || '';
+            sq.onclick = () => alert('Demo version - full game coming soon!');
+            board.appendChild(sq);
+        }));
+    </script>
+</body>
+</html>
